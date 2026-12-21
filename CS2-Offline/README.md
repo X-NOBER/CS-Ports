@@ -4,10 +4,16 @@ A complete, self-contained build of the CS2 browser game for **Windows x64**:
 Dust II, all weapons, bots, the main menu, and every asset the game loads while
 playing. No internet and no hosting are required.
 
-The game is ~2 GB, so this folder stores it in a delivery-friendly form: files
+The game is ~5.7 GB, so this folder stores it in a delivery-friendly form: files
 larger than 19 MB are cut into numbered pieces (`.p001`, `.p002`, …) so that no
 single file exceeds the 20 MB delivery limit. Running `Rebuild.cmd` once joins
 the pieces back together and starts the game.
+
+Everything is included: weapon-finish textures, all music kits, agents and gloves.
+Dust II is the only map (the game's menu has the others disabled).
+
+jsDelivr will not serve a repository of this size as a package (its limit is
+50 MB), so download it with `git clone` or GitHub's ZIP button.
 
 ## Use
 
@@ -40,14 +46,7 @@ split at 19,000,000-byte boundaries; their order and hashes are pinned in
 `manifest.json`. The rebuild is byte-exact — every file is hash-checked, so a
 truncated download fails loudly instead of producing a broken game.
 
-## Add the optional cosmetic pack (3.3 GB, not included)
-
-Weapon-finish textures for the Store/Inventory previews are excluded to keep the
-repository within GitHub's limits. The game itself plays fine without them. If
-you have the texture tree from a full checkout, copy it into
-`CS2\game\skins\` before launching.
-
 ## Requirements
 
 Windows 10/11 with a WebGL 2 browser (Chrome, Edge or Firefox), 4 GB RAM
-(8 GB recommended), and about 2 GB of free disk space for the rebuilt game.
+(8 GB recommended), and about 12 GB of free disk space (download plus rebuilt game).

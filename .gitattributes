@@ -1,9 +1,0 @@
-# Game payload must be byte-exact: git's line-ending conversion would change
-# file contents and break the SHA-256 checks in CS2-Offline/manifest.json.
-CS2-Offline/data/** -text
-
-# Scripts stay LF so they run the same everywhere.
-*.cmd text eol=crlf
-*.ps1 text eol=lf
-*.mjs text eol=lf
-*.md text eol=lf

@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 echo.
-echo  CS2 Offline - rebuilding game files (about 2 GB, one time)...
+echo  CS2 Offline - rebuilding game files (about 6 GB, one time)...
 echo.
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Rebuild.ps1"
 if errorlevel 1 (
