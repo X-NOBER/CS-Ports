@@ -1,0 +1,139 @@
+{
+  "author": "Valve",
+  "depotManifest": "4758919807587010422",
+  "sourceHashes": {
+    "maps/de_dust2/lightmaps/irradiance.vtex_c": "f99bd63780e02db2ed14f163fd80b5b700733c9c69a3f9ae29c6cc0922a11f2b",
+    "maps/de_dust2/lightmaps/direct_light_shadows.vtex_c": "a6e57eb491abd8997bba4ad9ab24f9b0f86f3f47b40b92c18110c7fbd174784d",
+    "maps/de_dust2/lightmaps/lightmap_query_data.kv3": "bdcd801c1934678b765413581ebc2c1fb93095bf77c5e254359e9913898660f3",
+    "maps/de_dust2/lightmaps/env_light_probe_volume_atlas.vtex_c": "a063075e48e39e55cd2c7903a9e6e9bade331f0797e4eab84e0a2a4d534058f0",
+    "maps/de_dust2/lightmaps/env_light_probe_volume_atlas_dlshd.vtex_c": "a99bec5085e9785547c5939fd70d884604279afc6b5c77444b9449ab4120f8a5",
+    "maps/de_dust2/cubemaps/env_cubemap_array.vtex_c": "71a1e197e33acd95d4e4351f1e26580da66d062cf2af8b24db90a9dc50d7e5e0",
+    "maps/de_dust2/world.vwrld_c": "59e3af56979ce9dc2038099c32f4dec2107d6763196010d1afcef33064e7b130",
+    "maps/de_dust2/entities/default_ents.vents_c": "515efdfc1e452b3d7052c5ffb1801a05e23b2395fb90586ff2dc9d14ae7ef80a",
+    "maps/de_dust2/lightmaps/directional_irradiance.vtex_c": "c8308d1e218b3e7d81d6bdb1861e6dd8b5ef5aa451d55cc5043f11741aa6b76c",
+    "models/generic/tarp_kit_01/tarpkit_01_color_tga_18d62141.vtex_c": "9527b2c035c6753ba9c376068c5ba01d94678236c9cb144c549adaa4f9f60f93",
+    "models/generic/tarp_kit_01/tarpkit_01_mask_tga_300433d.vtex_c": "3e7acf143cd2800b1b84ab8302b4329343c8fc8bc6ec383dd310e19e24b29d62",
+    "models/generic/tarp_kit_01/tarpkit_01_normal_tga_664d5611.vtex_c": "705e967e7fa67d72fc8db550a9c28b9ba814c8cc357f734082db39c91201ef57",
+    "materials/models/props/de_dust/hr_dust/dust_lights/street_lantern_02/street_lantern_02_ao_psd_bd8305af.vtex_c": "b67af808b46fad25b33c43026338ba68b5ed29657b43705983c13868eefba089",
+    "materials/models/props/de_dust/hr_dust/dust_arches/dust_arch_01_color_tga_fb22148.vtex_c": "e9cb2aef1e06ab82ee1fdc9f9fbeb719d52011c6b781c285ec007c06ea256498",
+    "materials/models/props/de_dust/hr_dust/dust_arches/dust_arch_01_normal_tga_aed07b7d.vtex_c": "48658ab3b9224f23ecb759e93844081a3f6ad42a04f3a8a0d58944f2fdd085c1"
+  },
+  "runtime": {
+    "lightmapSize": 4096,
+    "lightmapEncoding": "Unmodified native BC6H HDR, BC7 shadows, BC1 directional irradiance",
+    "probeVoxels": 1969911,
+    "probeFormat": "Native RGB16F cells + RGBA8 shadow halos; CPU only",
+    "reflectionSize": [
+      256,
+      128
+    ],
+    "shadowChannel": 0,
+    "irradianceScale": "Multiply by pi for Three Lambert BRDF",
+    "fallbackFormat": "RGBA8 sqrt(linear irradiance /16) RGB, sun visibility A",
+    "staticProbeCoverage": 0.9970706551202888,
+    "runtimeTriangles": 1955891,
+    "geometryLightingEncoding": "COLOR_1: RGBA8 lightmap UV uint16 pair when U>0; U=0 marks probes and V bytes store local G/B occlusion; COLOR_2: sqrt(irradiance/16) RGB and sun visibility A; foliage COLOR_3: opposite-normal probe in the same RGBA8 encoding; layered COLOR_4: native linear UNORM8 blend weights",
+    "runtimeVertices": 2446727,
+    "materialBatches": 691,
+    "atlasGpuBytes": 41943040,
+    "runtimeVertexSplits": 0,
+    "colorCorrectionDimensions": [
+      32,
+      32,
+      32
+    ],
+    "skyGpuBytes": 2097120,
+    "cubemapFog": "Pinned env_cubemap_fog, native 8.2 distance/height product and authored sky mips; no added texture allocation or render pass",
+    "foliageBackProbeGpuBytes": 629860,
+    "layerWeightGpuBytes": 321512,
+    "probeLocalShadowBytes": 9117388,
+    "probeLocalShadowChannels": [
+      1,
+      2
+    ],
+    "stationaryBarnLights": 2,
+    "fullyBakedBarnsExcludedFromRuntime": 2,
+    "selfIlluminatedMaterials": 1,
+    "controlledSurfaceMaterials": 268,
+    "nativeBrdfGpuBytes": 16384,
+    "nativeReflectionGpuBytes": 22543008,
+    "nativeReflectionVolumes": 43,
+    "foliageControlGpuBytes": 629860,
+    "nativeEnvironmentGpuBytes": 1048560,
+    "nativeMaterialAOGpuBytes": 21840,
+    "nativeMaterialAOFallbackGpuBytes": 174720,
+    "probeCpuBytes": 80034184,
+    "genericNativeTextureGpuBytes": 4194296,
+    "genericFallbackTextureGpuBytes": 2796160
+  },
+  "limitations": [
+    "The authored native 4096 mip is used for 8192 irradiance and shadow atlases; directional irradiance retains its full 4096 resolution. Unsupported GPU compression uses the existing bounded 2048 WebP fallback.",
+    "Native BRDF/local reflection response, foliage wind/shadow-depth alpha coverage, dynamic caster shadows for stationary barn lights, screen-space occlusion, effect-specific fog, bloom, specular cubemap blending and complete native postprocess/exposure evaluation are not fully reproduced.",
+    "Native lightmap UVs and baked-lighting selection survive simplification. Native probe cells and atlas coordinates are preserved. Static vertex and actor-origin shading still approximate per-fragment native position/normal evaluation; original GPU decode/filter parity is not established."
+  ],
+  "runtimeGeometrySha256": "00924251006747788e162779e92c09ccb62989120f5a2f588fc0076ba1b653a8",
+  "nativeImport": {
+    "extractor": "Source2Viewer 20.1.7467+9e2e6c7f67e3c4e5a5f443a60c3a5d841ba8f304",
+    "runner": "Windows Amp runner, DESKTOP-IUQV7N6, 2026-11-02",
+    "inputHashes": {
+      "dust2-native.gltf": "4d3e62e46fd747cf4fb85997630c1c55002ea14ac2de7956d52125bd28768f3b",
+      "primitive-lighting.json": "c52772d9e258a830d5fd504538c631477f222b847315ce351755603391ea2b68",
+      "postprocess.txt": "54f0b51e245d0c4c23d2e225e09b83e3624a4ae52d71efcf906d94f92484ba32",
+      "probes.json": "797f1bc44f43c6ea7fee1cbd9df61fc079c5161d05d3d8ed57273cb56e1f0901",
+      "probes.bin.gz": "1d1978ee06e84cdd8c713becc389d30625b0ab1464e6e0782857126ff5b3fb89",
+      "probe-shadows.bin.gz": "5da477a281bc2fd414216c1cf207a28638dfdc43bacae600cf297f4ed8819c01",
+      "barn-source.json": "dd0b6237862100844488f6d62d3bf0d0f1053f0d6ac37196bee2027487828334",
+      "brdf-source.json": "e54b05f28e2706e4dfe1b4d1f558a392c3205507ed5aa2203c8b9b0845f50b14",
+      "brdf-ggx.bin.gz": "c5a1b45d856f37c359bf6b6d243c3f2d3d7b97dabb507cc94e128379321318e9",
+      "reflections/source.json": "7089f36fbb01baaf3a42b1965802dd89745318523e2cecb14910cf31e707190b",
+      "dust2-native.bin": "b61926b496c15e2fecddf80808266f3860f2000eaabfbf120a385b57642a77aa"
+    },
+    "referenceMapSha256": "b59d601462d7397a35340db2cd590fe0662dbb0541e984927fde8e1cbe28fba1",
+    "preservedTextureCount": 564,
+    "atlasLevels": [
+      {
+        "file": "irradiance-4096.bin.gz",
+        "format": "BC6H",
+        "nativeMip": 1,
+        "width": 4096,
+        "height": 4096,
+        "gpuBytes": 16777216,
+        "sourceSha256": "f99bd63780e02db2ed14f163fd80b5b700733c9c69a3f9ae29c6cc0922a11f2b",
+        "gpuSha256": "191352f452d794f70a2a6d86d85bf940f1e684800bcb911526299a5971ba2eca"
+      },
+      {
+        "file": "direct_light_shadows-4096.bin.gz",
+        "format": "BC7",
+        "nativeMip": 1,
+        "width": 4096,
+        "height": 4096,
+        "gpuBytes": 16777216,
+        "sourceSha256": "a6e57eb491abd8997bba4ad9ab24f9b0f86f3f47b40b92c18110c7fbd174784d",
+        "gpuSha256": "9d83d6de7d71621665cc47525bc2ef7575242a5332d8bce23ddb79fa2e20a8b3"
+      },
+      {
+        "file": "directional_irradiance-4096.bin.gz",
+        "format": "BC1",
+        "nativeMip": 0,
+        "width": 4096,
+        "height": 4096,
+        "gpuBytes": 8388608,
+        "sourceSha256": "c8308d1e218b3e7d81d6bdb1861e6dd8b5ef5aa451d55cc5043f11741aa6b76c",
+        "gpuSha256": "531b41f01776cfb258ff4bcbd88f4f68985638bcd9e8ef85e8497140795f79c1"
+      }
+    ],
+    "sky": {
+      "file": "sky.bin.gz",
+      "format": "BC6H",
+      "width": 512,
+      "height": 512,
+      "faces": 6,
+      "mipLevels": 8,
+      "gpuBytes": 2097120,
+      "sourceSha256": "02823df7a05ed61bbd9bde18db4b58e31c06fd687f5724ade737874e81a6e450",
+      "gpuSha256": "6a389b8654ab451eaa43012fdaf94ced001b2f62973625461327492d8110f5ba"
+    },
+    "uvs": "Per-drawcall native semantic mapping; exporter world UV scale applied exactly once",
+    "rebuild": "python3 scripts/import-dust2-lighting.py <extraction-root> --gltfpack <gltfpack-1.1.1>"
+  }
+}
