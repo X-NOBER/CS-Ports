@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/X-NOBER/CS-Ports@5d06cbbf6ea7845736070519d8f2d0e6d776a38d/CS2-Offline/web/game.css">
+<style>
+  html, body { margin: 0; background: #080a09; }
+  #boot { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-content: center; text-align: center; color: #ddd; font: 16px system-ui, sans-serif; background: #080a09; padding: 24px; }
+</style>
+</head>
+<body>
+<div id="boot">Downloading CS2…<br><small>The first load can take a few minutes.</small></div>
+<div id="app"></div>
+<template id="servers"></template>
+<script>
+  // The CDN sometimes answers 403 on a file it has not cached yet: retry, then use GitHub.
+  (() => {
+    const CDN = /^https:\/\/cdn\.jsdelivr\.net\/gh\/X-NOBER\/CS-Ports@([0-9a-f]+)\//;
+    const nativeFetch = window.fetch.bind(window);
+    async function retry(url, init) {
+      const raw = url.replace(CDN, "https://raw.githubusercontent.com/X-NOBER/CS-Ports/$1/");
+      let last;
+      for (const [i, target] of [url, url, url, raw, raw].entries()) {
+        if (i) await new Promise((done) => setTimeout(done, 500 * i));
+        try {
+          const response = await nativeFetch(target, i && i < 3 ? { ...init, cache: "reload" } : init);
+          if (response.ok) return response;
+          last = response;
+        } catch (error) {
+          if (init?.signal?.aborted) throw error;
+          last = error;
+        }
+      }
+      if (last instanceof Response) return last;
+      throw last;
+    }
+    window.fetch = (input, init) => {
+      const url = input instanceof Request ? input.url : String(input);
+      return CDN.test(url) ? retry(url, init) : nativeFetch(input, init);
+    };
+    // Images bypass fetch, so load them through it too.
+    const proto = HTMLImageElement.prototype;
+    const src = Object.getOwnPropertyDescriptor(proto, "src");
+    const decode = proto.decode;
+    const blobs = new Map();
+    const blobFor = (url) => {
+      if (!blobs.has(url))
+        blobs.set(url, retry(url).then(async (r) => {
+          if (!r.ok) throw new Error(url);
+          let blob = await r.blob();
+          if (url.endsWith(".svg")) blob = new Blob([blob], { type: "image/svg+xml" });
+          return URL.createObjectURL(blob);
+        }).catch((error) => { blobs.delete(url); throw error; }));
+      return blobs.get(url);
+    };
+    Object.defineProperty(proto, "src", {
+      configurable: true,
+      enumerable: true,
+      get() { return this.cdnUrl ?? src.get.call(this); },
+      set(value) {
+        const url = String(value);
+        if (!CDN.test(url)) { this.cdnUrl = undefined; src.set.call(this, value); return; }
+        this.cdnUrl = url;
+        this.pending = blobFor(url).then(
+          (blob) => { if (this.cdnUrl === url) src.set.call(this, blob); },
+          () => { if (this.cdnUrl === url) src.set.call(this, url); },
+        );
+      },
+    });
+    proto.decode = async function () { await this.pending; return decode.call(this); };
+    // Images written as markup: retry the ones that fail.
+    addEventListener("error", (event) => {
+      const image = event.target;
+      if (image instanceof HTMLImageElement && !image.cdnUrl && CDN.test(image.src)) image.src = image.src;
+    }, true);
+  })();
+</script>
+<script type="module">
+  const boot = document.getElementById("boot");
+  if (window.top !== window) {
+    // Embedded previews often block mouse capture.
+    console.warn("For mouse look, save this as an .html file and open it in Chrome or Edge.");
+  }
+  try {
+    await import("https://cdn.jsdelivr.net/gh/X-NOBER/CS-Ports@5d06cbbf6ea7845736070519d8f2d0e6d776a38d/CS2-Offline/web/game.js");
+    boot.remove();
+  } catch (error) {
+    console.error(error);
+    boot.textContent = "CS2 could not load: " + error.message;
+  }
+</script>
+</body>
+</html>

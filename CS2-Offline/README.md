@@ -50,3 +50,9 @@ truncated download fails loudly instead of producing a broken game.
 
 Windows 10/11 with a WebGL 2 browser (Chrome, Edge or Firefox), 4 GB RAM
 (8 GB recommended), and about 12 GB of free disk space (download plus rebuilt game).
+
+## Single-file version
+
+`singlefile.html` is a small loader. Copy it into an editor, save it as an `.html`
+file and open it in Chrome or Edge. It needs internet: the game streams from this
+repository through jsDelivr, with GitHub as the fallback.
